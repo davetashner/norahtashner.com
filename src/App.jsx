@@ -1,7 +1,9 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext'
+import DynamicBackground from './components/DynamicBackground'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import ExploreWorld from './components/ExploreWorld'
 import Episodes from './components/Episodes'
 import About from './components/About'
 import Footer from './components/Footer'
@@ -19,6 +21,7 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <ExploreWorld />
       <Episodes />
       <About />
     </>
@@ -30,6 +33,7 @@ function App() {
     <BrowserRouter>
       <ThemeProvider>
         <div className="app">
+          <DynamicBackground />
           <a href="#main-content" className="skip-to-content">
             Skip to content
           </a>

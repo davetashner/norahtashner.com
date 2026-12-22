@@ -1,0 +1,97 @@
+.palette-toggle {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-solid);
+  border: 1.5px solid var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+  isolation: isolate;
+}
+
+.palette-toggle-slider {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #1d6ef2 0%, #0ea5e9 100%);
+  box-shadow: 0 3px 10px rgba(29, 110, 242, 0.35);
+  transition: transform var(--transition-bounce), background 0.35s ease, box-shadow 0.35s ease;
+  z-index: 0;
+}
+
+.palette-toggle.is-pink .palette-toggle-slider {
+  transform: translateX(100%);
+  background: linear-gradient(135deg, #ec4899 0%, #9333ea 100%);
+  box-shadow: 0 3px 10px rgba(236, 72, 153, 0.38);
+}
+
+.palette-option {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  padding: 0.38rem 0.78rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  white-space: nowrap;
+}
+
+.palette-option:hover {
+  transform: scale(1.03);
+}
+
+.palette-option.active {
+  color: #ffffff;
+}
+
+.palette-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.palette-swatch--blue {
+  background: linear-gradient(135deg, #1d6ef2 0%, #38bdf8 55%, #ffffff 100%);
+}
+
+.palette-swatch--pink {
+  background: linear-gradient(135deg, #ec4899 0%, #f472b6 45%, #9333ea 100%);
+}
+
+.palette-toggle--compact .palette-option {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 640px) {
+  .palette-option {
+    padding: 0.35rem 0.58rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .palette-label {
+    display: none;
+  }
+  .palette-option {
+    padding: 0.42rem 0.55rem;
+  }
+}

@@ -1,0 +1,299 @@
+.explore-world {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 2rem var(--container-padding) 3.5rem;
+}
+
+.explore-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.explore-header .section-title {
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.explore-subtitle {
+  max-width: 560px;
+  font-size: 1.08rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.surprise-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.45rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-surface-elevated);
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-bounce), box-shadow var(--transition-fast),
+    background var(--transition-fast), color var(--transition-fast);
+}
+
+.surprise-btn:hover {
+  background: var(--gradient-brand);
+  border-color: transparent;
+  color: #ffffff;
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: var(--shadow-glow);
+}
+
+.surprise-dice {
+  display: inline-block;
+  font-size: 1.15rem;
+  transition: transform var(--transition-bounce);
+}
+
+.surprise-btn:hover .surprise-dice {
+  transform: rotate(24deg) scale(1.2);
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.world-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 2px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-bounce), box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.world-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-border-strong);
+}
+
+.world-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-pill);
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+}
+
+.world-card-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.35rem;
+}
+
+.world-card-desc {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+/* Thumbnail previews */
+.world-thumbs {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: auto;
+}
+
+.world-thumbs--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.world-thumbs--two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.world-thumb {
+  position: relative;
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 2px solid var(--color-border);
+  text-decoration: none;
+  background: var(--color-bg-secondary);
+  transition: transform var(--transition-bounce), border-color var(--transition-fast);
+}
+
+.world-thumb:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: var(--color-primary);
+}
+
+.world-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.world-thumb-label {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.35rem 0.45rem;
+  background: linear-gradient(to top, rgba(10, 22, 52, 0.84), transparent);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Song mini-list */
+.world-song-list {
+  list-style: none;
+  margin: auto 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.world-song-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 14px;
+  background: var(--color-surface-tint);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: transform var(--transition-fast), background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.world-song-pill:hover {
+  transform: translateX(4px);
+  background: var(--gradient-pill);
+  border-color: var(--color-primary);
+}
+
+.world-song-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.world-song-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.16rem 0.52rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-solid);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* Animated mini equalizer */
+.song-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.song-eq span {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--gradient-brand);
+  animation: eqBounce 1.1s ease-in-out infinite;
+}
+
+.song-eq span:nth-child(1) {
+  height: 60%;
+  animation-delay: 0s;
+}
+
+.song-eq span:nth-child(2) {
+  height: 100%;
+  animation-delay: 0.25s;
+}
+
+.song-eq span:nth-child(3) {
+  height: 45%;
+  animation-delay: 0.5s;
+}
+
+@keyframes eqBounce {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Card footer CTA */
+.world-card-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.2rem;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-brand);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-bounce), box-shadow var(--transition-fast);
+}
+
+.world-card-cta:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--shadow-glow);
+}
+
+@media (max-width: 960px) {
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .explore-world {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  .world-card {
+    padding: 1.25rem;
+  }
+}

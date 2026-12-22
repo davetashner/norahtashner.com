@@ -1,6 +1,6 @@
 .subscribe-buttons {
   display: flex;
-  gap: 16px;
+  gap: 0.75rem;
   flex-wrap: wrap;
   justify-content: center;
 }
@@ -8,93 +8,78 @@
 .subscribe-button {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 24px;
-  color: white;
-  font-size: 1rem;
-  font-weight: 700;
+  gap: 0.55rem;
+  padding: 0.88rem 1.45rem;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
   text-decoration: none;
-  border-radius: 50px;
-  border: none;
+  border-radius: var(--radius-pill);
+  border: 2px solid rgba(255, 255, 255, 0.35);
   cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  transition: transform var(--transition-bounce), box-shadow var(--transition-fast),
+    background var(--transition-fast);
+  letter-spacing: 0.02em;
 }
 
 .subscribe-button--spotify {
-  background: linear-gradient(135deg, #1DB954 0%, #1ed760 100%);
-  box-shadow: 0 4px 15px rgba(29, 185, 84, 0.4);
+  background: linear-gradient(135deg, #16a34a 0%, #1db954 55%, #22c55e 100%);
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
 }
 
 .subscribe-button--spotify:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 8px 25px rgba(29, 185, 84, 0.5);
-  background: linear-gradient(135deg, #1ed760 0%, #1DB954 100%);
-  color: white;
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(22, 163, 74, 0.45);
+  color: #ffffff;
 }
 
 .subscribe-button--apple {
-  background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
-  box-shadow: 0 4px 15px rgba(156, 39, 176, 0.4);
+  background: #ffffff;
+  color: var(--color-primary-dark);
+  border-color: #ffffff;
+  box-shadow: 0 8px 20px rgba(10, 26, 66, 0.18);
 }
 
 .subscribe-button--apple:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 8px 25px rgba(156, 39, 176, 0.5);
-  background: linear-gradient(135deg, #ab47bc 0%, #9c27b0 100%);
-  color: white;
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(10, 26, 66, 0.25);
+  color: var(--color-primary);
 }
 
-.subscribe-button:focus {
-  outline: 3px solid currentColor;
+.subscribe-button:focus-visible {
+  outline: 3px solid #fde047;
   outline-offset: 3px;
 }
 
 .subscribe-button:active {
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(0.98);
 }
 
 .subscribe-icon {
-  width: 24px;
-  height: 24px;
+  width: 21px;
+  height: 21px;
   fill: currentColor;
   flex-shrink: 0;
-}
-
-/* Fun bounce animation on hover */
-@keyframes bounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
+  transition: transform var(--transition-bounce);
 }
 
 .subscribe-button:hover .subscribe-icon {
-  animation: bounce 0.6s ease infinite;
+  transform: scale(1.14) rotate(-6deg);
 }
 
-/* Responsive adjustments */
 @media (max-width: 600px) {
   .subscribe-buttons {
+    width: 100%;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 0.65rem;
   }
 
   .subscribe-button {
-    padding: 12px 20px;
-    font-size: 0.9rem;
-    gap: 8px;
     width: 100%;
     max-width: 250px;
     justify-content: center;
-  }
-
-  .subscribe-icon {
-    width: 20px;
-    height: 20px;
+    padding: 0.82rem 1.25rem;
   }
 }

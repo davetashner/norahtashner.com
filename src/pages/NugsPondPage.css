@@ -1,37 +1,37 @@
 .nug-page {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
+  padding: 2rem var(--container-padding) 3rem;
   text-align: center;
 }
 
 .nug-title {
-  font-size: 2.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
   font-weight: 700;
-  background: linear-gradient(135deg, #4faf3a, #1b8c8c, #38bdf8);
+  background: var(--gradient-title);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
 }
 
 .nug-subtitle {
   font-size: 1.1rem;
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
   margin-bottom: 1.5rem;
 }
 
-/* Landscape, tablet-shaped frame (the game is built for iPad). */
 .nug-container {
   position: relative;
   width: 100%;
   height: min(82vh, 780px);
   min-height: 560px;
   margin: 0 auto;
-  border-radius: 24px;
+  border-radius: 26px;
   overflow: hidden;
-  box-shadow: 0 8px 30px rgba(27, 140, 140, 0.25);
-  border: 3px solid rgba(27, 140, 140, 0.25);
+  box-shadow: var(--shadow-lg);
+  border: 3px solid var(--color-border-strong);
   background: #ddf3e6;
 }
 
@@ -43,58 +43,46 @@
 }
 
 .nug-fullscreen {
-  margin-top: 0.75rem;
-  font-size: 0.95rem;
+  margin-top: 0.85rem;
+  font-size: 0.96rem;
 }
 
 .nug-fullscreen a {
-  color: #1b8c8c;
-  font-weight: 600;
+  color: var(--color-primary);
+  font-weight: 700;
 }
 
 .nug-howto {
-  margin-top: 1.25rem;
-  padding: 1rem 1.5rem;
-  background: rgba(27, 140, 140, 0.06);
-  border-radius: 12px;
+  margin: 1.25rem auto 0;
+  padding: 1.15rem 1.5rem;
+  background: var(--color-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 2px solid var(--color-border);
+  border-radius: 18px;
   max-width: 640px;
-  margin-left: auto;
-  margin-right: auto;
+  box-shadow: var(--shadow-sm);
 }
 
 .nug-howto h3 {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-text, #1a1a2e);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
   margin-bottom: 0.5rem;
 }
 
 .nug-howto p {
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--color-text-secondary, #6b7280);
-}
-
-[data-theme='dark'] .nug-container {
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-  border-color: rgba(79, 175, 58, 0.35);
-}
-
-[data-theme='dark'] .nug-fullscreen a {
-  color: #7ccb55;
-}
-
-[data-theme='dark'] .nug-howto {
-  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
 }
 
 @media (max-width: 640px) {
-  .nug-title {
-    font-size: 1.75rem;
-  }
   .nug-page {
-    padding: 1rem;
+    padding: 1.25rem 1rem 2rem;
   }
+
   .nug-container {
     height: min(80vh, 740px);
     min-height: 0;
