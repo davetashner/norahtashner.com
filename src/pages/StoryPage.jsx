@@ -122,6 +122,15 @@ function Story({ story }) {
         <a className="story-print-button" href={story.printPdf} download>
           Download the printable booklet (PDF)
         </a>
+        {story.printPdfSingleSided && (
+          <p style={{ marginTop: '0.75rem' }}>
+            Single-sided printer?{' '}
+            <a href={story.printPdfSingleSided} download>
+              Download the 1-pass single-sided version (PDF)
+            </a>{' '}
+            — fold each sheet printed-side-out, stack 1–8 with folds on the right, and staple the left edge.
+          </p>
+        )}
       </aside>
 
       <p className="story-back">

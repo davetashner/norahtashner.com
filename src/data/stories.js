@@ -567,4 +567,321 @@ export const STORIES = [
       headingSilent: true
     }
   },
+  {
+    id: 'the-melody-doorway',
+    to: '/stories/the-melody-doorway',
+    title: 'Norah, Camille, and Emerson: The Melody Doorway',
+    menuLabel: 'The Melody Doorway',
+    author: 'Norah, Camille & Emerson',
+    tagline: 'One silver flute. Two painted maracas. A secret door in Richmond!',
+    description:
+      "When Camille's silver flute and Emerson's maracas play beside Norah's souvenirs from Italy, London, and Paris, a glowing doorway opens right in Norah's bedroom—and a bouncy Clockwork Fox swipes the flute!",
+    tags: ['Picture book', 'Printable', 'Longer read'],
+    image: '/stories/the-melody-doorway/00.jpg',
+    imageAlt:
+      'Norah stepping through a glowing purple bookshelf archway out of the Souvenir Skyway flanked by Camille playing her silver flute, Emerson shaking painted maracas, and a bouncy brass Clockwork Fox',
+    imagePosition: 'center 30%',
+    printPdf: '/stories/the-melody-doorway/the-melody-doorway-booklet.pdf',
+    printPdfSingleSided: '/stories/the-melody-doorway/the-melody-doorway-booklet-single-sided.pdf',
+    pages: [
+      {
+        heading: '1. Home Sweet Richmond',
+        text: `Rain tapped a steady rhythm against the window of Norah's purple bedroom in Richmond, Virginia. Downstairs, something delicious was sizzling on the stove—probably Daddo's famous pasta, with Mommo humming over the salad bowl.
+
+Norah—eight years old, brown eyes bright, new earrings glinting in the lamp light—zipped up her favorite purple starry hoodie and lined up three treasures on her bookshelf. There was a painted ceramic tile from Italy, a mini London Eye snow globe, and a tiny silver Eiffel Tower from Paris.
+
+On the rug below, her two dolls were definitely not sitting still.
+
+Camille stretched her sparkly magenta boots and tossed her blonde hair. "Seven continents, Norah. Seven! From jazz in New York to penguins in Antarctica. Don't you miss packing a suitcase?"
+
+Emerson flopped dramatically onto a purple throw pillow, her two black pigtails bouncing. "Camille, I've been to Mexico, and I brought back the best maracas on the planet. You know what I learned?"
+
+"What?" Norah asked, grinning.
+
+"That home is better," Emerson announced. "Home has snacks. Home has zero bumpy airplanes. And home has me."`,
+        image: '/stories/the-melody-doorway/01.jpg',
+        imageAlt:
+          'Norah sitting on her purple bedroom rug arranging souvenirs from Italy, London, and Paris while doll-sized Camille holds her silver flute and Emerson lounges on a pillow with painted maracas',
+      },
+      {
+        heading: '2. The Jam Session That Opened a Door',
+        text: `"Oh, come on, sister," Camille teased, raising her silver flute. "Not even a tiny adventure? Right here in Richmond?"
+
+"Only if it has a spotlight," Emerson shot back. She sprang off the pillow in one theatrical leap and gave her maracas a crisp CHICKA-CHICKA-BOOM!
+
+Camille laughed and answered with a bright, swooping melody on her silver flute—a tune that sounded a little bit like Paris and a little bit like starlight. Norah grinned and started clapping the beat in between: clap, clap, pause—clap!
+
+Then something impossible happened.
+
+The Italian tile on the bookshelf began to glow warm gold. The London Eye snow globe started to spin all by itself, scattering tiny violet sparks. And the miniature Eiffel Tower chimed like a crystal bell—TING!
+
+The three sounds braided together in midair, swirling toward the center of the bookshelf. With a soft WHOOSH that smelled like rain, warm croissants, and magic, the wooden shelves slid cleanly apart.
+
+Right there in Norah's bedroom wall stood a glowing doorway of purple light and drifting silver music notes.
+
+Norah blinked. "Well," she whispered. "Emerson, you did ask for a spotlight."`,
+        image: '/stories/the-melody-doorway/02.jpg',
+        imageAlt:
+          'Emerson leaps off a purple pillow shaking maracas while Camille plays her silver flute and Norah claps as the glowing souvenirs part the wooden bookshelf into a purple musical doorway',
+      },
+      {
+        heading: '3. Welcome to the Souvenir Skyway',
+        text: `"Remember the rule," Norah whispered, glancing once toward her closed bedroom door. "If Mommo or Daddo calls up the stairs, we have to be back."
+
+"Quick peek!" Camille promised, already tiptoeing to the threshold. "Five minutes, tops!"
+
+Emerson squinted into the purple glow, tucked her maracas into her jacket belt, and marched right past her sister. "Fine. Somebody has to make sure you don't accidentally move to another continent before dinner."
+
+Together they stepped through—and stopped dead in their tracks.
+
+They were standing on a wide, sunlit plaza floating high in a lavender-pink sky. Everywhere they looked, pieces of Norah's and Camille's favorite trips had been stitched together into one impossible wonderland. Ahead curved a glowing bridge of bumpy Italian cobblestones. Beyond it, a miniature London Eye turned lazily through cotton-candy clouds. And far across the misty valley, a sparkling mini Eiffel Tower rose like a lantern made of stars.
+
+"Whoa," Norah breathed. "It's like my souvenir shelf grew up!"
+
+"It's magnificent," Camille gasped.
+
+"It's very shiny," Emerson admitted, peeking over the edge of a cloud. "Still no snacks, though."`,
+        image: '/stories/the-melody-doorway/03.jpg',
+        imageAlt:
+          'Norah, Camille, and Emerson step through the glowing bookshelf doorway onto a floating sky-plaza overlooking a golden Italian cobblestone bridge, a glowing London Eye, and a sparkling Eiffel Tower',
+      },
+      {
+        heading: '4. The Brass-and-Starlight Snatch',
+        text: `Camille lifted her silver flute to play a hello—just like she had in Peru, Morocco, and Antarctica.
+
+FWEET!
+
+Before she finished the second note, a golden blur rocketed out from behind a stone lamppost.
+
+BOING! TICK-TICK-BOING!
+
+It was a little fox—only a bit taller than Camille—made of gleaming burnished brass and swirling golden starlight. Tiny clockwork gears whirred inside its pointed ears, and its glowing tail curled into a brass winding key.
+
+"Hey—!" Camille yelped.
+
+With one acrobatic bounce off Norah's purple sneaker, the Clockwork Fox neatly plucked the silver flute right out of Camille's hands! It tumbled midair, landed on its paws, blew straight into the flute—
+
+HONK-SQUEAK-SKRONK!
+
+—flinched at its own terrible noise, tucked the flute proudly under its chin, and bounded away across the cobblestones toward the distant Eiffel Spire!
+
+Behind them, the glowing doorway back to Richmond sputtered. The floating music notes dimmed, and the doorway shrank down to the size of a tiny brass keyhole.
+
+"Uh-oh," Norah said, her stomach dropping. "It needs the flute and the maracas to stay open!"`,
+        image: '/stories/the-melody-doorway/04.jpg',
+        imageAlt:
+          'A bouncy brass Clockwork Fox leaps midair with Camille’s silver flute leaving crooked musical sparks while the doorway back to Richmond shrinks into a tiny glowing keyhole',
+      },
+      {
+        heading: '5. The Home Team Takes the Lead',
+        text: `Camille stared at her empty hands, then at the shrunken keyhole, then at the long misty road stretching across the clouds. Her bright blue eyes went wide.
+
+For the first time in seven continents, Camille didn't have a plan.
+
+"I've never lost my flute," she whispered, her voice trembling just a little. "Not on a mountain in Peru. Not on a ship to Antarctica. And if Mommo calls for dinner—"
+
+"Hey," Norah said gently, crouching down so she was eye-level with her two dolls. "Take a deep breath. We're right here."
+
+Emerson stepped squarely in front of her sister and put her hands on her hips. Her pigtails practically sparkled with determination.
+
+"Listen to me, Camille," Emerson said. "You've taken on the whole wide world, and you are awesome at it. You know every language, every airplane, every fancy dessert. But right now? We're three feet from our own bedroom, and that sneaky little toaster-fox thinks it can out-bounce me."
+
+She whipped out both painted maracas and gave them a fierce, steady shake. SHAKA-SHAKA-CLACK!
+
+"Today," Emerson declared, "the home team leads. Norah, you're the navigator. Camille, you're my backup dancer. Let's go get your flute!"
+
+For the first time since the fox vanished, Camille smiled.`,
+        image: '/stories/the-melody-doorway/05.jpg',
+        imageAlt:
+          'Norah kneels warmly to reassure Camille while Emerson steps boldly into the spotlight raising both sparkling painted maracas under the shrunken purple keyhole',
+      },
+      {
+        heading: '6. The Cobblestone Beat',
+        text: `They hurried onto the curving Italian bridge—and froze.
+
+Every time Norah took a step, the golden cobblestones ahead faded into thin air, turning clear as glass.
+
+"Whoa!" Norah hopped back, checking the floating stones like a scientist studying a puzzle. "Wait a second—look at the pattern! Remember the bumpy cobblestones in Italy? These only light up when there's a beat!"
+
+Sure enough, wherever a faint echo drifted off the stones, they glowed solid for one heartbeat, then vanished again.
+
+Camille frowned. "Without my flute, how do we make enough music to cross?"
+
+Emerson cracked her knuckles—or at least pretended to. "Step aside, everyone. It's showtime."
+
+She hopped onto the first stone and struck a dramatic pose. SHAKA! The next stone lit up bright gold. SHAKA-BOOM! Two more flashed into place!
+
+"Follow my feet!" Emerson called over her shoulder, turning the bridge into the world's highest dance floor. "Step left! Shake right! Spin like a pizza chef in Italy! Ciao, gravity!"
+
+Norah burst out laughing and danced right behind her, sneakers tapping in time, while Camille twirled along with her hands on her hips, giggling so hard she almost forgot to be worried. Step by step, beat by beat, Emerson danced them all the way across the sky.`,
+        image: '/stories/the-melody-doorway/06.jpg',
+        imageAlt:
+          'Emerson dances across the floating Italian bridge shaking her maracas so golden soundwave ripples turn translucent glass cobblestones solid gold for Norah and Camille',
+      },
+      {
+        heading: '7. The Jammed Starry Wheel',
+        text: `On the far side of the bridge loomed the miniature London Eye—still ten times taller than Norah, its glass pods glowing like soap bubbles. Halfway up, its giant silver spokes were jammed tight in a thick tangle of purple storm-clouds.
+
+From somewhere near the Eiffel Spire in the distance floated a truly awful sound:
+
+FWEET-BLAAAAT-PING!
+
+"Definitely our fox," Norah said, shading her eyes. "If we can ride this wheel to the top, we can see the fastest way to the spire!"
+
+Camille tugged at the gate. "It's stuck completely solid."
+
+Norah leaned closer to the spinning hub, eyes narrowing. "Look! The gears aren't broken—they're just gummed up with sleepy cloud-fluff. When things vibrate at the right frequency, they shake loose. Like in science!"
+
+"Frequency?" Emerson grinned, raising her maracas high. "You mean I get to be as loud as I want and it counts as science?"
+
+"Give it everything you've got!" Norah cheered.
+
+Emerson planted her boots, puffed out her cheeks, and unleashed the fastest, wildest maraca solo Richmond had ever heard—CHICKA-CHICKA-CHICKA-RATTLE-BOOM! Norah drummed on the railing while Camille clapped double-time.
+
+The wheel trembled. Puff! Puff! POP! The tangled clouds burst into glittering mist, the gears clicked free, and the starry London Eye swept them smoothly up into the sky!`,
+        image: '/stories/the-melody-doorway/07.jpg',
+        imageAlt:
+          'Emerson stands on the stone railing unleashing pink-and-gold maraca soundwaves that pop tangled purple storm-clouds off the London Eye gears while Norah points and Camille claps',
+      },
+      {
+        heading: '8. Zooming Through the Cloud-Chunnel',
+        text: `From the very top pod of the London Eye, the whole Souvenir Skyway glittered below them—and there, perched on the balcony of the sparkling Eiffel Spire, sat the glowing Clockwork Fox, poking Camille's silver flute with one confused brass paw.
+
+"There it is!" Camille cried. "Wait—how do we cross that giant gap of clouds before dinner?"
+
+Norah gasped and pointed straight down to the base of the wheel. Curving out of the mist and plunging under the sea of silver clouds was a glowing glass railway tunnel, pulsing with cool blue-and-violet lights.
+
+"The Chunnel!" Norah shouted, bouncing on her toes. "Mommo and I rode a train right under the sea from London to Paris! Look—there's a little silver car waiting!"
+
+Minutes later, the three of them piled into the sleek glass coaster-pod. Emerson climbed straight into the front seat like a roller-coaster captain, pigtails whipping back before they even moved.
+
+"Hold onto your hats, your flutes—well, future flutes—and your homework!" Emerson yelled. "ALL ABOARD FOR PARIS!"
+
+ZOOOOOM!
+
+The glass car shot downward, plunging under the ocean of clouds! Glowing cloud-fish and shimmering starlight bubbles raced past the curved glass roof as the pod banked, looped, and rocketed straight up onto the plaza of the sparkling Eiffel Spire.`,
+        image: '/stories/the-melody-doorway/08.jpg',
+        imageAlt:
+          'Emerson captains the front seat of a glowing glass coaster pod zooming through the blue-and-violet Cloud-Chunnel past glowing cloud-fish while Norah cheers and Camille laughs behind her',
+      },
+      {
+        heading: '9. Showdown at the Sparkling Spire',
+        text: `They sprinted up the spiral steps of the mini Eiffel Tower and burst out onto the glowing observation deck.
+
+The Clockwork Fox spun around, startled, clutching Camille's silver flute against its brass chest. Its ear-gears whirred nervously: tick-tick-whirr.
+
+"Gotcha!" Emerson called, stepping out in front. "Hand over my sister's flute, you shiny little sneak!"
+
+The fox didn't run. Instead, it backed up against the railing, tucked its glowing winding-key tail tightly around its paws, and let out one tiny, pathetic puff into the silver flute.
+
+...squeak.
+
+Its amber eyes drooped. The gears in its ears slowed to a sad tick... tock...
+
+Norah slowed down, her sharp eyes softening. "Wait a minute," she whispered. "Look at it. It isn't trying to be mean."
+
+Camille stepped gently beside Emerson, her worry melting into empathy. "You heard us playing through the bedroom wall, didn't you? You just wanted to make music too."
+
+The Clockwork Fox nodded once, shyly, and slid the silver flute carefully across the glowing deck toward Camille's boots. Then it hung its little brass head, tapping one paw nervously on the floor—tap, tap, tap-tap.
+
+And Emerson's eyes lit up like a stage curtain rising.`,
+        image: '/stories/the-melody-doorway/09.jpg',
+        imageAlt:
+          'On the glowing Eiffel Tower deck under a starry sky, the shy Clockwork Fox gently slides Camille’s silver flute toward her boots while Norah crouches and Emerson lights up with an idea',
+      },
+      {
+        heading: "10. Emerson's Big Encore",
+        text: `"Hold EVERYTHING!" Emerson announced, clapping her hands together. "Did you hear that paw?!"
+
+Norah grinned. "Wait—it's got rhythm!"
+
+"Not just rhythm," Emerson said, marching right up to the surprised little fox with the biggest smile on the Skyway. "You're clockwork, buddy! You've literally got a metronome built into your ears! You don't need a flute—you need a beat!"
+
+Without hesitating for even a second, Emerson held out one of her own painted maracas.
+
+The Clockwork Fox blinked its amber eyes, sniffed the colorful wooden handle, and wrapped its brass paw around it. It gave one careful shake.
+
+CHICKA!
+
+Its ear-gears spun bright gold! It tried again—CHICKA-CHICKA-BOOM!—and bounced three feet into the air with pure joy.
+
+"Now that's a band!" Emerson cheered, raising her other maraca. "Camille, bring the melody! Norah, conduct the lights! One, two, one-two-three—HIT IT!"
+
+Camille lifted her silver flute and poured out a soaring, glittering tune. Emerson and the Clockwork Fox shook a dazzling duet of Mexican maraca rhythms, bouncing in matching spins. Norah laughed and clapped right in the middle—and all around them, the entire Eiffel Spire burst into a waterfall of twinkling purple and gold lights pulsing in perfect time!`,
+        image: '/stories/the-melody-doorway/10.jpg',
+        imageAlt:
+          'Emerson and the overjoyed Clockwork Fox dance a maraca duet while Camille plays her silver flute and Norah laughs and claps as the Eiffel Spire erupts in purple-and-gold fireworks',
+      },
+      {
+        heading: '11. The Race Back to Richmond',
+        text: `Far across the lavender valley, the music hit the shrunken keyhole like sunshine.
+
+WHOOOSH!
+
+The doorway to Norah's bedroom blazed wide open again, glowing bright purple—and right through the shimmering arch drifted a very familiar voice:
+
+"Norah! Wash your hands! Dinner in two minutes!"
+
+"That's Mommo!" Norah yelped, grabbing her satchel. "We've gotta zoom!"
+
+The Clockwork Fox hurried over and carefully pressed Emerson's second maraca back into her hands, its gears purring happily.
+
+"Don't worry," Emerson promised, patting the fox's warm brass head. "You can keep the rhythm right here—and anytime you hear maracas through the wall, you jam right along with us. Deal?"
+
+The fox let out a cheerful brass TING-DING! and bowed low with a flourish of its winding-key tail.
+
+A ribbon of glowing golden music curled down from the tower like a slide, sweeping all three of them right past the London Eye, across the Italian bridge, and straight toward the glowing purple doorway.
+
+"Last one back to Richmond has to set the table!" Emerson whooped, sliding in the lead.`,
+        image: '/stories/the-melody-doorway/11.jpg',
+        imageAlt:
+          'Emerson, Norah, and Camille slide down a glowing ribbon of golden musical notes toward the wide-open purple bookshelf doorway while the Clockwork Fox waves goodbye from the Eiffel Spire',
+      },
+      {
+        heading: '12. Right on Time (Mostly)',
+        text: `POP!
+
+They tumbled softly onto Norah's purple rug just as the bookshelf clicked neatly shut—not a single book out of place.
+
+Footsteps climbed the stairs.
+
+"Freeze!" Norah hissed, grinning.
+
+Instantly, Camille and Emerson dove onto the purple bedspread and snapped into classic, motionless doll poses—just a heartbeat before the bedroom door swung open.
+
+Daddo poked his head in, smiling. "Hey, kiddo! Mommo says dinner's on the table. Did I hear music up here?"
+
+Norah glanced innocently at her shelf—at the Italian tile, the London Eye snow globe, and the tiny silver Eiffel Tower, where one last speck of golden starlight quietly winked out.
+
+"Just practicing a new song with Camille and Emerson," Norah said brightly. "Coming right down, Daddo!"
+
+As soon as Daddo's footsteps headed downstairs, Norah looked back at the bed. Camille winked one bright blue eye, her silver flute tucked safe in her lap. Beside her, Emerson slowly tilted one painted maraca in a tiny victory salute.
+
+"See?" Emerson whispered with a grin. "Staying home really is the best adventure in the world."
+
+Norah laughed, flicked off the bedroom light, and raced downstairs to dinner—already wondering what song they should play tomorrow.`,
+        image: '/stories/the-melody-doorway/12.jpg',
+        imageAlt:
+          'Red-haired, red-bearded Daddo smiles from the doorway while Norah grins innocently and doll-sized Camille sneaks a wink and Emerson tilts one painted maraca in a secret salute on the purple bedspread',
+      },
+    ],
+    logTitle: 'The Souvenir Skyway Log',
+    log: [
+      { place: 'Richmond, Virginia', note: "Rainy afternoon jam session in Norah's purple bedroom" },
+      { place: 'The Souvenir Skyway Plaza', note: 'A bouncy Clockwork Fox swipes the silver flute!' },
+      { place: 'The Cobblestone Bridge (Italy)', note: "Emerson's maraca beat lights up the glass stones" },
+      { place: 'The Starry Wheel (London)', note: 'Maraca frequencies shake the storm clouds loose' },
+      { place: 'The Cloud-Chunnel', note: 'Zooming under a sea of clouds past glowing cloud-fish' },
+      { place: 'The Sparkling Spire (Paris)', note: 'A maraca-and-flute encore with the Clockwork Fox' },
+      { place: 'Home in Richmond', note: 'Back on the rug just in time for dinner!' },
+    ],
+    ending: {
+      heading: 'The End',
+      text: `Here is Emerson's official review of the Souvenir Skyway: the lights were shiny, the Cloud-Chunnel was fast, and the Clockwork Fox is definitely invited to the next band practice.
+
+Still, the best part of any magical doorway? Knowing it leads straight back to your own purple bedroom in Richmond—just in time for dinner.
+
+Love, Norah, Camille & Emerson`,
+    },
+  },
 ]
