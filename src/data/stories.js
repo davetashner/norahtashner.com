@@ -67,7 +67,7 @@ export const STORIES = [
       },
     ],
     narration: [
-      { src: '/podcast/stories/potatos-big-adventure/studio-ch01.mp3', pages: [0] },
+      { src: '/podcast/stories/potatos-big-adventure/studio-ch01-v2.mp3', pages: [0] },
       { src: '/podcast/stories/potatos-big-adventure/studio-ch02.mp3', pages: [1] },
       { src: '/podcast/stories/potatos-big-adventure/studio-ch03.mp3', pages: [2] },
       { src: '/podcast/stories/potatos-big-adventure/studio-ch04.mp3', pages: [3] },
@@ -75,7 +75,7 @@ export const STORIES = [
       { src: '/podcast/stories/potatos-big-adventure/studio-ch06.mp3', pages: [5] },
       { src: '/podcast/stories/potatos-big-adventure/studio-ch07.mp3', pages: [6] },
       { src: '/podcast/stories/potatos-big-adventure/studio-ch08.mp3', pages: [7] },
-      { src: '/podcast/stories/potatos-big-adventure/studio-ch09.mp3', pages: ['end'] },
+      { src: '/podcast/stories/potatos-big-adventure/studio-ch09-v2.mp3', pages: ['end'] },
     ],
     logTitle: "Potato's Travel Log",
     log: [
