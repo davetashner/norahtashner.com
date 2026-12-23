@@ -112,6 +112,23 @@ describe('StoryPage narration', () => {
     vi.useRealTimers()
   })
 
+  it('highlights the spoken word and active line and lets you click a word to jump there', async () => {
+    const play = vi.spyOn(window.HTMLMediaElement.prototype, 'play').mockResolvedValue()
+    vi.spyOn(window.HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
+    const { default: userEvent } = await import('@testing-library/user-event')
+    const user = userEvent.setup()
+    const { container } = renderNarrated()
+
+    const wordEl = container.querySelector('[data-part-idx="0"][data-word-idx="2"]')
+    expect(wordEl).toBeInTheDocument()
+
+    await user.click(wordEl)
+    expect(play).toHaveBeenCalled()
+    expect(wordEl).toHaveClass('story-word-active')
+    expect(wordEl.closest('.story-text')).toHaveClass('story-line-active')
+    expect(container.querySelector('audio').currentTime).toBeGreaterThan(0)
+  })
+
   it('does not show narration controls for a story without audio', () => {
     const plain = STORIES.find((s) => !s.narration)
     render(

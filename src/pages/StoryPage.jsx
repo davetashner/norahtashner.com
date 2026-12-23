@@ -1,51 +1,194 @@
+import PropTypes from 'prop-types'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { STORIES } from '../data/stories'
+import { tokenizeText } from './narrationSync'
 import { spreadId, useNarration } from './useNarration'
 import './StoryPage.css'
 
-function Paragraphs({ text }) {
-  return text.split('\n\n').map((para) => (
-    <p key={para} className="story-text">
-      {para}
-    </p>
-  ))
+function rangeContains(range, index) {
+  return Boolean(range) && index >= range.start && index < range.end
+}
+
+// Renders text as individual word spans when a spread has word-level narration timings,
+// highlighting the exact spoken word and allowing tap/click to jump straight to that word.
+function SpokenText({ text, partIndex, startWordIndex, activeWordIndex, onSeekWord }) {
+  if (partIndex === undefined || startWordIndex === undefined) {
+    return text
+  }
+
+  let wordIdx = startWordIndex
+  return tokenizeText(text).map((token) => {
+    if (token.type === 'space') {
+      return token.text
+    }
+    const idx = wordIdx++
+    const isActive = idx === activeWordIndex
+    return (
+      <span
+        key={idx}
+        data-part-idx={partIndex}
+        data-word-idx={idx}
+        className={`story-word${isActive ? ' story-word-active' : ''}`}
+        onClick={onSeekWord ? () => onSeekWord(partIndex, idx) : undefined}
+        title={onSeekWord ? 'Click to listen from here' : undefined}
+      >
+        {token.text}
+      </span>
+    )
+  })
+}
+
+SpokenText.propTypes = {
+  text: PropTypes.string.isRequired,
+  partIndex: PropTypes.number,
+  startWordIndex: PropTypes.number,
+  activeWordIndex: PropTypes.number,
+  onSeekWord: PropTypes.func,
+}
+
+function Paragraphs({ text, partIndex, paragraphRanges, activeWordIndex, anchorWordIndex, onSeekWord }) {
+  return text.split('\n\n').map((para, i) => {
+    const range = paragraphRanges?.[i]
+    const isReadingLine = rangeContains(range, anchorWordIndex)
+    return (
+      <p
+        key={`${i}-${para.slice(0, 24)}`}
+        className={`story-text${isReadingLine ? ' story-line-active' : ''}`}
+      >
+        <SpokenText
+          text={para}
+          partIndex={range ? partIndex : undefined}
+          startWordIndex={range?.start}
+          activeWordIndex={activeWordIndex}
+          onSeekWord={onSeekWord}
+        />
+      </p>
+    )
+  })
+}
+
+Paragraphs.propTypes = {
+  text: PropTypes.string.isRequired,
+  partIndex: PropTypes.number,
+  paragraphRanges: PropTypes.arrayOf(
+    PropTypes.shape({ start: PropTypes.number.isRequired, end: PropTypes.number.isRequired })
+  ),
+  activeWordIndex: PropTypes.number,
+  anchorWordIndex: PropTypes.number,
+  onSeekWord: PropTypes.func,
 }
 
 // `eager` loads pictures up front. Narrated stories need it: lazy images popping in below the reader shift the
 // layout, which would make the follow-along scroll lurch.
 function Spread({ page, id, narration, eager }) {
+  const layout = narration?.layout
+  const activeWord = narration?.reading ? narration.activeWordIndex : -1
+  const anchorWord = narration?.reading ? narration.anchorWordIndex : -1
+  const headingActive = rangeContains(layout?.heading, anchorWord)
+  const canSeek = Boolean(narration?.canSeek)
+  const onSeekWord = canSeek ? narration.onSeekWord : undefined
+
   return (
     <article id={id} className={`story-spread${narration?.reading ? ' story-spread-reading' : ''}`}>
-      <h2 className="story-chip">{page.heading}</h2>
+      <h2 className={`story-chip${headingActive ? ' story-chip-reading' : ''}`}>
+        <SpokenText
+          text={page.heading}
+          partIndex={layout?.heading ? narration.partIndex : undefined}
+          startWordIndex={layout?.heading?.start}
+          activeWordIndex={activeWord}
+          onSeekWord={onSeekWord}
+        />
+      </h2>
       {narration && (
         <button type="button" className="story-listen" onClick={narration.onListen} aria-pressed={narration.active}>
           {narration.active ? '⏸ Pause' : '🔊 Listen to this page'}
         </button>
       )}
-      {page.image && <img className="story-picture" src={page.image} alt={page.imageAlt} loading={eager ? 'eager' : 'lazy'} />}
-      <Paragraphs text={page.text} />
+      {page.image && (
+        <img className="story-picture" src={page.image} alt={page.imageAlt} loading={eager ? 'eager' : 'lazy'} />
+      )}
+      <Paragraphs
+        text={page.text}
+        partIndex={narration?.partIndex}
+        paragraphRanges={layout?.paragraphs}
+        activeWordIndex={activeWord}
+        anchorWordIndex={anchorWord}
+        onSeekWord={onSeekWord}
+      />
       {page.notes && (
         <dl className="story-notes">
-          {page.notes.map((note) => (
-            <div key={note.label}>
-              <dt>{note.label}</dt>
-              <dd>{note.text}</dd>
-            </div>
-          ))}
+          {page.notes.map((note, idx) => {
+            const noteRange = layout?.notes?.[idx]
+            const isReadingNote =
+              rangeContains(noteRange?.label, anchorWord) || rangeContains(noteRange?.text, anchorWord)
+            return (
+              <div key={note.label} className={isReadingNote ? 'story-note-active' : undefined}>
+                <dt>
+                  <SpokenText
+                    text={note.label}
+                    partIndex={noteRange ? narration.partIndex : undefined}
+                    startWordIndex={noteRange?.label?.start}
+                    activeWordIndex={activeWord}
+                    onSeekWord={onSeekWord}
+                  />
+                </dt>
+                <dd>
+                  <SpokenText
+                    text={note.text}
+                    partIndex={noteRange ? narration.partIndex : undefined}
+                    startWordIndex={noteRange?.text?.start}
+                    activeWordIndex={activeWord}
+                    onSeekWord={onSeekWord}
+                  />
+                </dd>
+              </div>
+            )
+          })}
         </dl>
       )}
     </article>
   )
 }
 
+Spread.propTypes = {
+  page: PropTypes.shape({
+    heading: PropTypes.string.isRequired,
+    text: PropTypes.string.isRequired,
+    image: PropTypes.string,
+    imageAlt: PropTypes.string,
+    notes: PropTypes.arrayOf(
+      PropTypes.shape({ label: PropTypes.string.isRequired, text: PropTypes.string.isRequired })
+    ),
+  }).isRequired,
+  id: PropTypes.string.isRequired,
+  narration: PropTypes.shape({
+    partIndex: PropTypes.number,
+    reading: PropTypes.bool,
+    active: PropTypes.bool,
+    canSeek: PropTypes.bool,
+    activeWordIndex: PropTypes.number,
+    anchorWordIndex: PropTypes.number,
+    layout: PropTypes.object,
+    onListen: PropTypes.func,
+    onSeekWord: PropTypes.func,
+  }),
+  eager: PropTypes.bool,
+}
+
 function NarrationBar({ story, narration }) {
-  const { parts, current, playing, holding, mode, follow, setFollow, playAll } = narration
+  const { parts, current, playing, holding, wordState, mode, follow, setFollow, playAll } = narration
   const allActive = current !== null && mode === 'all'
   let status = 'Hear the whole story read aloud.'
   if (current !== null) {
     const first = parts[current].pages[0]
     const page = first === 'end' ? story.ending : story.pages[first]
-    status = `${playing || holding ? 'Reading' : 'Paused'}: ${page.heading}`
+    if ((playing || holding) && wordState.phase === 'intro' && wordState.firstWordStart >= 3) {
+      status = `🎵 Music intro: ${page.heading}`
+    } else if (holding) {
+      status = `Getting ready: ${page.heading}`
+    } else {
+      status = `${playing ? 'Reading' : 'Paused'}: ${page.heading}`
+    }
   }
   return (
     <div className="story-narration" role="region" aria-label="Narration">
@@ -62,6 +205,11 @@ function NarrationBar({ story, narration }) {
   )
 }
 
+NarrationBar.propTypes = {
+  story: PropTypes.object.isRequired,
+  narration: PropTypes.object.isRequired,
+}
+
 function Story({ story }) {
   const narration = useNarration(story)
   const hasNarration = narration.parts.length > 0
@@ -71,10 +219,17 @@ function Story({ story }) {
     const index = narration.partFor(ref)
     if (index < 0) return undefined
     const active = narration.current === index
+    const layout = narration.hasWordTimings ? narration.layouts[index]?.spreads?.[ref] : undefined
     return {
+      partIndex: index,
       reading: active,
       active: active && (narration.playing || narration.holding) && narration.mode === 'single',
+      canSeek: narration.hasWordTimings,
+      activeWordIndex: active ? narration.wordState.wordIndex : -1,
+      anchorWordIndex: active ? narration.wordState.anchorWordIndex : -1,
+      layout,
       onListen: () => narration.listen(index),
+      onSeekWord: narration.seekToWord,
     }
   }
 
@@ -138,6 +293,10 @@ function Story({ story }) {
       </p>
     </section>
   )
+}
+
+Story.propTypes = {
+  story: PropTypes.object.isRequired,
 }
 
 function StoryPage() {
