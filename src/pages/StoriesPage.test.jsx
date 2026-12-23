@@ -55,7 +55,7 @@ describe('StoryPage', () => {
 })
 
 describe('StoryPage narration', () => {
-  const narrated = STORIES.find((s) => s.narration)
+  const narrated = STORIES.find((s) => s.id === 'camilles-great-vacation')
 
   function renderNarrated() {
     return render(
@@ -67,18 +67,20 @@ describe('StoryPage narration', () => {
     )
   }
 
-  it('has one clip per part of the story, each pointing at real spreads', () => {
-    for (const part of narrated.narration) {
-      expect(part.src).toMatch(/\.mp3$/)
-      for (const ref of part.pages) {
-        expect(ref === 'end' || narrated.pages[ref]).toBeTruthy()
+  it('gives every story on the site complete narration covering every page and ending', () => {
+    for (const story of STORIES) {
+      expect(story.narration?.length, `Missing narration for ${story.id}`).toBeGreaterThan(0)
+      for (const part of story.narration) {
+        expect(part.src).toMatch(/\.mp3$/)
+        for (const ref of part.pages) {
+          expect(ref === 'end' || story.pages[ref]).toBeTruthy()
+        }
       }
+      const covered = story.narration.flatMap((p) => p.pages)
+      expect(covered).toHaveLength(new Set(covered).size)
+      expect(covered).toContain('end')
+      story.pages.forEach((_, i) => expect(covered).toContain(i))
     }
-    // every page is covered by exactly one clip
-    const covered = narrated.narration.flatMap((p) => p.pages)
-    expect(covered).toHaveLength(new Set(covered).size)
-    expect(covered).toContain('end')
-    narrated.pages.forEach((_, i) => expect(covered).toContain(i))
   })
 
   it('starts the first clip from Play all and plays a single page from its Listen button', async () => {
@@ -159,6 +161,7 @@ describe('StoryPage narration', () => {
 
   it('does not show narration controls for a story without audio', () => {
     const plain = STORIES.find((s) => !s.narration)
+    if (!plain) return
     render(
       <MemoryRouter initialEntries={[plain.to]}>
         <Routes>

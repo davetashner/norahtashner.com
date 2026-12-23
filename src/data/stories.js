@@ -11,7 +11,7 @@ export const STORIES = [
     tagline: 'Where was Potato? On vacation!',
     description:
       'Potato the corgi was not lost. She flew from Richmond to Paris, Texas, Times Square, Florence, Bruges and Paris, France, and came home with new stickers on her suitcase.',
-    tags: ['Picture book', 'Printable'],
+    tags: ['Picture book', 'Printable', 'Read aloud'],
     image: '/stories/potatos-big-adventure/00.jpg',
     imageAlt: 'Potato the corgi in a cowboy hat pulling a suitcase through Richmond International Airport',
     imagePosition: 'center 40%',
@@ -66,6 +66,17 @@ export const STORIES = [
         imageAlt: 'Potato from behind, pulling her sticker-covered suitcase through Richmond International Airport at sunset',
       },
     ],
+    narration: [
+      { src: '/podcast/stories/potatos-big-adventure/studio-ch01.mp3', pages: [0] },
+      { src: '/podcast/stories/potatos-big-adventure/studio-ch02.mp3', pages: [1] },
+      { src: '/podcast/stories/potatos-big-adventure/studio-ch03.mp3', pages: [2] },
+      { src: '/podcast/stories/potatos-big-adventure/studio-ch04.mp3', pages: [3] },
+      { src: '/podcast/stories/potatos-big-adventure/studio-ch05.mp3', pages: [4] },
+      { src: '/podcast/stories/potatos-big-adventure/studio-ch06.mp3', pages: [5] },
+      { src: '/podcast/stories/potatos-big-adventure/studio-ch07.mp3', pages: [6] },
+      { src: '/podcast/stories/potatos-big-adventure/studio-ch08.mp3', pages: [7] },
+      { src: '/podcast/stories/potatos-big-adventure/studio-ch09.mp3', pages: ['end'] },
+    ],
     logTitle: "Potato's Travel Log",
     log: [
       { place: 'Richmond, Virginia', hello: 'Hello, home!' },
@@ -95,6 +106,7 @@ export const STORIES = [
       'Picture book',
       'Printable',
       'Longer read',
+      'Read aloud',
     ],
     image: '/stories/camilles-great-vacation/01.jpg',
     imageAlt: 'Camille the doll in a pink kimono with a pink cherry-blossom suitcase in front of the giant red lantern at Senso-ji in Tokyo',
@@ -316,18 +328,18 @@ export const STORIES = [
     // Clips live in S3 under podcast/ (audio is not stored in git, and that prefix survives deploys). One clip per
     // part of the story, in reading order. A clip can cover several spreads (page index or 'end').
     narration: [
-      { src: '/podcast/stories/camilles-great-vacation/part-01.mp3', pages: [0], readsNotes: true },
-      { src: '/podcast/stories/camilles-great-vacation/part-02.mp3', pages: [1] },
-      { src: '/podcast/stories/camilles-great-vacation/part-03.mp3', pages: [2] },
-      { src: '/podcast/stories/camilles-great-vacation/part-04.mp3', pages: [3] },
-      { src: '/podcast/stories/camilles-great-vacation/part-05.mp3', pages: [4] },
-      { src: '/podcast/stories/camilles-great-vacation/part-06.mp3', pages: [5] },
-      { src: '/podcast/stories/camilles-great-vacation/part-07.mp3', pages: [6] },
-      { src: '/podcast/stories/camilles-great-vacation/part-08.mp3', pages: [7] },
-      { src: '/podcast/stories/camilles-great-vacation/part-09.mp3', pages: [8] },
-      { src: '/podcast/stories/camilles-great-vacation/part-10.mp3', pages: [9] },
-      { src: '/podcast/stories/camilles-great-vacation/part-11.mp3', pages: [10] },
-      { src: '/podcast/stories/camilles-great-vacation/part-12.mp3', pages: [11, 'end'] },
+      { src: '/podcast/stories/camilles-great-vacation/studio-ch01.mp3', pages: [0], readsNotes: true },
+      { src: '/podcast/stories/camilles-great-vacation/studio-ch02.mp3', pages: [1] },
+      { src: '/podcast/stories/camilles-great-vacation/studio-ch03.mp3', pages: [2] },
+      { src: '/podcast/stories/camilles-great-vacation/studio-ch04.mp3', pages: [3] },
+      { src: '/podcast/stories/camilles-great-vacation/studio-ch05.mp3', pages: [4] },
+      { src: '/podcast/stories/camilles-great-vacation/studio-ch06.mp3', pages: [5] },
+      { src: '/podcast/stories/camilles-great-vacation/studio-ch07.mp3', pages: [6] },
+      { src: '/podcast/stories/camilles-great-vacation/studio-ch08.mp3', pages: [7] },
+      { src: '/podcast/stories/camilles-great-vacation/studio-ch09.mp3', pages: [8] },
+      { src: '/podcast/stories/camilles-great-vacation/studio-ch10.mp3', pages: [9] },
+      { src: '/podcast/stories/camilles-great-vacation/studio-ch11.mp3', pages: [10] },
+      { src: '/podcast/stories/camilles-great-vacation/studio-ch12.mp3', pages: [11, 'end'] },
     ],
     logTitle: "Camille's Travel Log",
     log: [
@@ -463,56 +475,56 @@ export const STORIES = [
     ],
     narration: [
       {
-        src: "/podcast/stories/camiles-great-big-wonderful-adventure/chapter-01-v3.mp3",
+        src: "/podcast/stories/camilles-great-big-wonderful-adventure/studio-ch01.mp3",
         pages: [
           0
         ]
       },
       {
-        src: "/podcast/stories/camiles-great-big-wonderful-adventure/chapter-02-v3.mp3",
+        src: "/podcast/stories/camilles-great-big-wonderful-adventure/studio-ch02.mp3",
         pages: [
           1
         ]
       },
       {
-        src: "/podcast/stories/camiles-great-big-wonderful-adventure/chapter-03-v3.mp3",
+        src: "/podcast/stories/camilles-great-big-wonderful-adventure/studio-ch03.mp3",
         pages: [
           2
         ]
       },
       {
-        src: "/podcast/stories/camiles-great-big-wonderful-adventure/chapter-04-v3.mp3",
+        src: "/podcast/stories/camilles-great-big-wonderful-adventure/studio-ch04.mp3",
         pages: [
           3
         ]
       },
       {
-        src: "/podcast/stories/camiles-great-big-wonderful-adventure/chapter-05-v3.mp3",
+        src: "/podcast/stories/camilles-great-big-wonderful-adventure/studio-ch05.mp3",
         pages: [
           4
         ]
       },
       {
-        src: "/podcast/stories/camiles-great-big-wonderful-adventure/chapter-06-v3.mp3",
+        src: "/podcast/stories/camilles-great-big-wonderful-adventure/studio-ch06.mp3",
         pages: [
           5,
           6
         ]
       },
       {
-        src: "/podcast/stories/camiles-great-big-wonderful-adventure/chapter-07-v3.mp3",
+        src: "/podcast/stories/camilles-great-big-wonderful-adventure/studio-ch07.mp3",
         pages: [
           7
         ]
       },
       {
-        src: "/podcast/stories/camiles-great-big-wonderful-adventure/chapter-08-v3.mp3",
+        src: "/podcast/stories/camilles-great-big-wonderful-adventure/studio-ch08.mp3",
         pages: [
           8
         ]
       },
       {
-        src: "/podcast/stories/camiles-great-big-wonderful-adventure/chapter-09-v3.mp3",
+        src: "/podcast/stories/camilles-great-big-wonderful-adventure/studio-ch09.mp3",
         pages: [
           9,
           "end"
@@ -577,7 +589,7 @@ export const STORIES = [
     tagline: 'One silver flute. Two painted maracas. A secret door in Richmond!',
     description:
       "When Camille's silver flute and Emerson's maracas play beside Norah's souvenirs from Italy, London, and Paris, a glowing doorway opens right in Norah's bedroom—and a bouncy Clockwork Fox swipes the flute!",
-    tags: ['Picture book', 'Printable', 'Longer read'],
+    tags: ['Picture book', 'Printable', 'Longer read', 'Read aloud'],
     image: '/stories/the-melody-doorway/00.jpg',
     imageAlt:
       'Norah stepping through a glowing purple bookshelf archway out of the Souvenir Skyway flanked by Camille playing her silver flute, Emerson shaking painted maracas, and a bouncy brass Clockwork Fox',
@@ -865,6 +877,21 @@ Norah laughed, flicked off the bedroom light, and raced downstairs to dinner—a
         imageAlt:
           'Red-haired, red-bearded Daddo smiles from the doorway while Norah grins innocently and doll-sized Camille sneaks a wink and Emerson tilts one painted maraca in a secret salute on the purple bedspread',
       },
+    ],
+    narration: [
+      { src: '/podcast/stories/the-melody-doorway/studio-ch01.mp3', pages: [0] },
+      { src: '/podcast/stories/the-melody-doorway/studio-ch02.mp3', pages: [1] },
+      { src: '/podcast/stories/the-melody-doorway/studio-ch03.mp3', pages: [2] },
+      { src: '/podcast/stories/the-melody-doorway/studio-ch04.mp3', pages: [3] },
+      { src: '/podcast/stories/the-melody-doorway/studio-ch05.mp3', pages: [4] },
+      { src: '/podcast/stories/the-melody-doorway/studio-ch06.mp3', pages: [5] },
+      { src: '/podcast/stories/the-melody-doorway/studio-ch07.mp3', pages: [6] },
+      { src: '/podcast/stories/the-melody-doorway/studio-ch08.mp3', pages: [7] },
+      { src: '/podcast/stories/the-melody-doorway/studio-ch09.mp3', pages: [8] },
+      { src: '/podcast/stories/the-melody-doorway/studio-ch10.mp3', pages: [9] },
+      { src: '/podcast/stories/the-melody-doorway/studio-ch11.mp3', pages: [10] },
+      { src: '/podcast/stories/the-melody-doorway/studio-ch12.mp3', pages: [11] },
+      { src: '/podcast/stories/the-melody-doorway/studio-ch13.mp3', pages: ['end'] },
     ],
     logTitle: 'The Souvenir Skyway Log',
     log: [
