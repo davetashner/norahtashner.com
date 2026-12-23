@@ -129,6 +129,34 @@ describe('StoryPage narration', () => {
     expect(container.querySelector('audio').currentTime).toBeGreaterThan(0)
   })
 
+  it('supports forward/back 10s, pause/resume, and previous/next chapter navigation', async () => {
+    const play = vi.spyOn(window.HTMLMediaElement.prototype, 'play').mockResolvedValue()
+    const pause = vi.spyOn(window.HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
+    const { default: userEvent } = await import('@testing-library/user-event')
+    const user = userEvent.setup()
+    const { container } = renderNarrated()
+    const audio = container.querySelector('audio')
+
+    await user.click(screen.getByRole('button', { name: /play all/i }))
+    fireEvent.play(audio)
+    expect(play).toHaveBeenCalled()
+
+    await user.click(screen.getByRole('button', { name: /forward 10 seconds/i }))
+    expect(audio.currentTime).toBeCloseTo(10, 0)
+
+    await user.click(screen.getByRole('button', { name: /back 10 seconds/i }))
+    expect(audio.currentTime).toBeCloseTo(0, 0)
+
+    await user.click(screen.getByRole('button', { name: /next chapter/i }))
+    expect(audio.getAttribute('src')).toBe(narrated.narration[1].src)
+
+    await user.click(screen.getByRole('button', { name: /previous chapter/i }))
+    expect(audio.getAttribute('src')).toBe(narrated.narration[0].src)
+
+    await user.click(screen.getByRole('button', { name: /pause/i }))
+    expect(pause).toHaveBeenCalled()
+  })
+
   it('does not show narration controls for a story without audio', () => {
     const plain = STORIES.find((s) => !s.narration)
     render(

@@ -1,19 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
+import WaveformPlayer from '../components/WaveformPlayer'
 import { SONGS } from '../data/songs'
+import audioWaveforms from '../data/audioWaveforms.json'
 import './GamesPage.css'
 import './SongsPage.css'
-
-function formatTime(seconds) {
-  if (!seconds || Number.isNaN(seconds)) return '0:00'
-  const mins = Math.floor(seconds / 60)
-  const secs = Math.floor(seconds % 60)
-  return `${mins}:${secs.toString().padStart(2, '0')}`
-}
 
 // One <audio> element plays every song, so starting a song stops the one before it, and when a song
 // finishes the next one starts.
 function SongsPage() {
   const audioRef = useRef(null)
+  const pendingSeekRef = useRef(null)
   const [currentIndex, setCurrentIndex] = useState(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
@@ -24,6 +20,10 @@ function SongsPage() {
   useEffect(() => {
     const audio = audioRef.current
     if (!audio || currentIndex === null) return
+    if (pendingSeekRef.current !== null) {
+      audio.currentTime = pendingSeekRef.current
+      pendingSeekRef.current = null
+    }
     audio.play()?.catch?.(() => setIsPlaying(false))
   }, [currentIndex])
 
@@ -46,11 +46,38 @@ function SongsPage() {
     }
   }
 
-  function seek(event, song) {
+  function seekSong(index, seconds, song) {
     const audio = audioRef.current
-    const rect = event.currentTarget.getBoundingClientRect()
-    const percent = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width))
-    audio.currentTime = percent * (audio.duration || song.durationSeconds)
+    const maxDur =
+      index === currentIndex && audio?.duration && Number.isFinite(audio.duration)
+        ? audio.duration
+        : song.durationSeconds
+    const clamped = Math.min(maxDur, Math.max(0, seconds))
+    if (index !== currentIndex) {
+      pendingSeekRef.current = clamped
+      setCurrentTime(clamped)
+      setCurrentIndex(index)
+      return
+    }
+    audio.currentTime = clamped
+    setCurrentTime(clamped)
+  }
+
+  function skipSong(index, delta, song) {
+    const base = index === currentIndex ? audioRef.current?.currentTime ?? currentTime : 0
+    seekSong(index, base + delta, song)
+  }
+
+  function prevSong(index) {
+    if (index <= 0) return
+    setCurrentTime(0)
+    setCurrentIndex(index - 1)
+  }
+
+  function nextSong(index) {
+    if (index + 1 >= SONGS.length) return
+    setCurrentTime(0)
+    setCurrentIndex(index + 1)
   }
 
   function toggleLyrics(id) {
@@ -84,68 +111,50 @@ function SongsPage() {
           const isCurrent = index === currentIndex
           const playingThis = isCurrent && isPlaying
           const lyricsOpen = openLyrics.has(song.id)
-          const progress = isCurrent ? Math.min(100, (currentTime / song.durationSeconds) * 100) : 0
           return (
             <li key={song.id} className={`song-card${isCurrent ? ' song-card-current' : ''}`}>
-              <div className="song-row">
-                <button
-                  type="button"
-                  className={`song-play${playingThis ? ' playing' : ''}`}
-                  onClick={() => playSong(index)}
-                  aria-label={`${playingThis ? 'Pause' : 'Play'} ${song.title}`}
-                >
-                  {playingThis ? (
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26" aria-hidden="true">
-                      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-                    </svg>
-                  ) : (
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26" aria-hidden="true">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  )}
-                </button>
+              <div className="song-head">
                 <div className="song-info">
                   <h2 className="song-title">{song.title}</h2>
                   <p className="song-desc">{song.description}</p>
                 </div>
-                <div className="song-meta">
-                  <span className="song-tag">{song.tag}</span>
-                  <span className="song-duration">{formatTime(song.durationSeconds)}</span>
-                </div>
+                <span className="song-tag">{song.tag}</span>
               </div>
 
-              {isCurrent && (
-                <div className="song-progress">
-                  <span className="song-time">{formatTime(currentTime)}</span>
-                  <div
-                    className="song-bar"
-                    onClick={(e) => seek(e, song)}
-                    role="slider"
-                    tabIndex={0}
-                    aria-label={`Seek in ${song.title}`}
-                    aria-valuemin={0}
-                    aria-valuemax={song.durationSeconds}
-                    aria-valuenow={Math.round(currentTime)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'ArrowRight') audioRef.current.currentTime += 5
-                      if (e.key === 'ArrowLeft') audioRef.current.currentTime -= 5
-                    }}
-                  >
-                    <div className="song-bar-fill" style={{ width: `${progress}%` }} />
-                  </div>
-                  <span className="song-time">{formatTime(song.durationSeconds)}</span>
-                </div>
-              )}
+              <div className="song-waveform-wrap">
+                <WaveformPlayer
+                  compact
+                  peaks={audioWaveforms.songs?.[song.id]}
+                  trackKey={song.id}
+                  currentTime={isCurrent ? currentTime : 0}
+                  duration={song.durationSeconds}
+                  isPlaying={playingThis}
+                  playLabel={`${playingThis ? 'Pause' : 'Play'} ${song.title}`}
+                  onTogglePlay={() => playSong(index)}
+                  onSeek={(secs) => seekSong(index, secs, song)}
+                  onSkipBack={() => skipSong(index, -10, song)}
+                  onSkipForward={() => skipSong(index, 10, song)}
+                  onPrev={() => prevSong(index)}
+                  onNext={() => nextSong(index)}
+                  hasPrev={index > 0}
+                  hasNext={index + 1 < SONGS.length}
+                  prevLabel="Previous song"
+                  nextLabel="Next song"
+                  seekLabel={`Seek in ${song.title}`}
+                  footerContent={
+                    <button
+                      type="button"
+                      className="song-lyrics-toggle"
+                      aria-expanded={lyricsOpen}
+                      aria-controls={`lyrics-${song.id}`}
+                      onClick={() => toggleLyrics(song.id)}
+                    >
+                      {lyricsOpen ? 'Hide lyrics' : 'Show lyrics'}
+                    </button>
+                  }
+                />
+              </div>
 
-              <button
-                type="button"
-                className="song-lyrics-toggle"
-                aria-expanded={lyricsOpen}
-                aria-controls={`lyrics-${song.id}`}
-                onClick={() => toggleLyrics(song.id)}
-              >
-                {lyricsOpen ? 'Hide lyrics' : 'Show lyrics'}
-              </button>
               {lyricsOpen && (
                 <div className="song-lyrics" id={`lyrics-${song.id}`}>
                   {song.lyrics.map((section, i) => (

@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types'
 import { Link, Navigate, useParams } from 'react-router-dom'
+import WaveformPlayer from '../components/WaveformPlayer'
 import { STORIES } from '../data/stories'
 import { tokenizeText } from './narrationSync'
 import { spreadId, useNarration } from './useNarration'
@@ -176,31 +177,82 @@ Spread.propTypes = {
 }
 
 function NarrationBar({ story, narration }) {
-  const { parts, current, playing, holding, wordState, mode, follow, setFollow, playAll } = narration
-  const allActive = current !== null && mode === 'all'
-  let status = 'Hear the whole story read aloud.'
-  if (current !== null) {
-    const first = parts[current].pages[0]
-    const page = first === 'end' ? story.ending : story.pages[first]
+  const {
+    parts,
+    current,
+    activePartIndex,
+    currentTime,
+    duration,
+    peaks,
+    introSeconds,
+    playing,
+    holding,
+    wordState,
+    follow,
+    setFollow,
+    playAll,
+    seek,
+    skip,
+    prevPart,
+    nextPart,
+    hasPrev,
+    hasNext,
+  } = narration
+
+  const first = parts[activePartIndex]?.pages[0]
+  const activePage = first === 'end' ? story.ending : story.pages[first]
+
+  let status = activePage ? `Ready: ${activePage.heading}` : 'Hear the whole story read aloud.'
+  if (current !== null && activePage) {
     if ((playing || holding) && wordState.phase === 'intro' && wordState.firstWordStart >= 3) {
-      status = `🎵 Music intro: ${page.heading}`
+      status = `🎵 Music intro: ${activePage.heading}`
     } else if (holding) {
-      status = `Getting ready: ${page.heading}`
+      status = `Getting ready: ${activePage.heading}`
     } else {
-      status = `${playing ? 'Reading' : 'Paused'}: ${page.heading}`
+      status = `${playing ? 'Reading' : 'Paused'}: ${activePage.heading}`
     }
   }
+
+  const isActivePlaying = current !== null && (playing || holding)
+  const playText = isActivePlaying ? 'Pause' : current !== null ? 'Resume' : 'Play all'
+
   return (
     <div className="story-narration" role="region" aria-label="Narration">
-      <button type="button" className="story-narration-play" onClick={playAll}>
-        {allActive && (playing || holding) ? '⏸ Pause' : allActive ? '▶ Resume' : '▶ Play all'}
-      </button>
-      <span className="story-narration-status" aria-live="polite">
-        {status}
-      </span>
-      <label className="story-narration-follow">
-        <input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} /> Follow along
-      </label>
+      <WaveformPlayer
+        compact
+        peaks={peaks}
+        trackKey={`${story.id}-${activePartIndex}`}
+        currentTime={currentTime}
+        duration={duration}
+        isPlaying={isActivePlaying}
+        playLabel={playText}
+        playButtonText={playText}
+        onTogglePlay={playAll}
+        onSeek={seek}
+        onSkipBack={() => skip(-10)}
+        onSkipForward={() => skip(10)}
+        onPrev={prevPart}
+        onNext={nextPart}
+        hasPrev={hasPrev}
+        hasNext={hasNext}
+        prevLabel="Previous chapter"
+        nextLabel="Next chapter"
+        seekLabel={`Seek in ${activePage?.heading || story.title}`}
+        introSeconds={introSeconds}
+        headerContent={
+          <>
+            <span className="story-narration-status" aria-live="polite">
+              <span className="story-narration-part-badge">
+                {activePartIndex + 1} / {parts.length}
+              </span>
+              {status}
+            </span>
+            <label className="story-narration-follow">
+              <input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} /> Follow along
+            </label>
+          </>
+        }
+      />
     </div>
   )
 }

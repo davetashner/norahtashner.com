@@ -2,13 +2,24 @@ import { useState } from 'react'
 import './Episodes.css'
 import AudioPlayer from './AudioPlayer'
 import episodesData from '../../episodes/episodes.json'
+import audioWaveforms from '../data/audioWaveforms.json'
 
 const SPOTIFY_SHOW_URL = 'https://open.spotify.com/show/4VY57mUtnr7fqRtmN2j9Ra'
 const APPLE_PODCASTS_URL = 'https://podcasts.apple.com/us/podcast/norahs-notes/id1873846864'
 
 const episodeEmojis = ['🐕', '🌟', '🔬', '❄️', '🐢', '🎡']
 
-function EpisodeCard({ episode, emoji, isExpanded, onToggle }) {
+function EpisodeCard({
+  episode,
+  emoji,
+  peaks,
+  isExpanded,
+  onToggle,
+  onPrev,
+  onNext,
+  hasPrev,
+  hasNext,
+}) {
   const formatDate = (dateStr) => {
     const date = new Date(dateStr)
     return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
@@ -65,7 +76,18 @@ function EpisodeCard({ episode, emoji, isExpanded, onToggle }) {
 
       {isExpanded && (
         <div className="episode-player">
-          <AudioPlayer src={episode.audioUrl} title={episode.title} />
+          <AudioPlayer
+            src={episode.audioUrl}
+            title={episode.title}
+            peaks={peaks}
+            initialDuration={episode.durationSeconds}
+            onPrev={onPrev}
+            onNext={onNext}
+            hasPrev={hasPrev}
+            hasNext={hasNext}
+            prevLabel="Previous episode"
+            nextLabel="Next episode"
+          />
         </div>
       )}
     </div>
@@ -92,18 +114,25 @@ function Episodes() {
         </span>
         <h2 className="section-title">Latest Episodes</h2>
         <p className="episodes-lead">
-          Tap any episode to pop open the player right here on the page.
+          Tap any episode to pop open the waveform player right here on the page.
         </p>
       </div>
 
       <div className="episodes-list">
-        {episodes.map((episode) => (
+        {episodes.map((episode, idx) => (
           <EpisodeCard
             key={episode.episodeNumber}
             episode={episode}
             emoji={episodeEmojis[episode.episodeNumber - 1] || '🎵'}
+            peaks={audioWaveforms.episodes?.[String(episode.episodeNumber)]}
             isExpanded={expandedEpisode === episode.episodeNumber}
             onToggle={() => toggleEpisode(episode.episodeNumber)}
+            hasPrev={idx > 0}
+            hasNext={idx + 1 < episodes.length}
+            onPrev={() => idx > 0 && setExpandedEpisode(episodes[idx - 1].episodeNumber)}
+            onNext={() =>
+              idx + 1 < episodes.length && setExpandedEpisode(episodes[idx + 1].episodeNumber)
+            }
           />
         ))}
       </div>

@@ -15,17 +15,16 @@ export const PICTURE_HOLD_MS = 4000
 // so we don't add an extra silent picture hold on top.
 const BUILTIN_INTRO_THRESHOLD_S = 3.0
 
-// Gentle per-frame easing factor while following along.
-const EASE = 0.065
-
-// Cap scroll velocity during line-by-line reading so motion always feels calm and readable.
-const MAX_READING_STEP_PX = 16
+// Frame-rate-independent smoothing rates (in 1/seconds).
+// Double-smoothed (target -> scrollY) gives gentle ease-in and ease-out with zero chop on 60Hz or 120Hz displays.
+const TARGET_SMOOTH_RATE = 4.2
+const SCROLL_SMOOTH_RATE = 3.4
 
 // Only update the vertical scroll target when the spoken word moves to a different visual line.
-const LINE_LOCK_PX = 12
+const LINE_LOCK_PX = 14
 
 // Where in the viewport the spoken line should comfortably sit (fraction of viewport height).
-const FOLLOW_LINE = 0.42
+const FOLLOW_LINE = 0.44
 
 const IDLE_WORD_STATE = {
   phase: 'idle',
@@ -47,7 +46,8 @@ function prefersReducedMotion() {
 }
 
 // Drives a story's narration: one shared <audio> element, a "play all" chain through the story's clips,
-// real-time word/line highlighting from aligned timestamps, click-to-seek, and calm follow-along scrolling.
+// real-time word/line highlighting, interactive waveform playback/scrubbing, +/-10s skip, prev/next
+// chapter navigation, and silky frame-rate-independent follow-along scrolling.
 export function useNarration(story) {
   const parts = useMemo(() => story.narration ?? [], [story])
   const timings = useMemo(() => narrationTimingsFor(story.id), [story.id])
@@ -57,9 +57,11 @@ export function useNarration(story) {
   )
 
   const audioRef = useRef(null)
-  const modeRef = useRef('single')
+  const modeRef = useRef('all')
   const [current, setCurrent] = useState(null)
   const [playing, setPlaying] = useState(false)
+  const [currentTime, setCurrentTime] = useState(0)
+  const [audioDuration, setAudioDuration] = useState(0)
   const holdTimer = useRef(null)
   const followRef = useRef(true)
   const [holding, setHolding] = useState(false)
@@ -72,18 +74,40 @@ export function useNarration(story) {
   }, [follow])
   useEffect(() => () => clearTimeout(holdTimer.current), [])
 
+  const activePartIndex = current ?? 0
+  const knownDuration = timings?.[activePartIndex]?.duration ?? 0
+  const duration = audioDuration > 0 ? audioDuration : knownDuration
+  const peaks = timings?.[activePartIndex]?.peaks ?? null
+  const activeTimings = timings?.[activePartIndex]?.words ?? null
+  const introSeconds = activeTimings && activeTimings.length >= 2 ? activeTimings[0] : 0
+
   const resetWordState = useCallback(() => {
     wordStateRef.current = IDLE_WORD_STATE
     setWordState(IDLE_WORD_STATE)
   }, [])
 
+  const syncWordStateAt = useCallback(
+    (partIndex, seconds) => {
+      const partTimings = timings?.[partIndex]?.words ?? null
+      if (partTimings) {
+        const next = findActiveWordState(seconds, partTimings)
+        wordStateRef.current = next
+        setWordState(next)
+      } else {
+        resetWordState()
+      }
+    },
+    [timings, resetWordState]
+  )
+
   const startPart = useCallback(
-    (index, mode, { seekSeconds = null, skipHold = false } = {}) => {
+    (index, mode, { seekSeconds = null, skipHold = false, autoPlay = true } = {}) => {
       const audio = audioRef.current
       if (!audio || !parts[index]) return
       clearTimeout(holdTimer.current)
       modeRef.current = mode
       setCurrent(index)
+      setAudioDuration(timings?.[index]?.duration ?? 0)
 
       const partTimings = timings?.[index]?.words ?? null
       const firstWordStart = partTimings && partTimings.length >= 2 ? partTimings[0] : 0
@@ -92,13 +116,13 @@ export function useNarration(story) {
       audio.src = parts[index].src
       const targetTime = seekSeconds !== null ? seekSeconds : 0
       audio.currentTime = targetTime
+      setCurrentTime(targetTime)
+      syncWordStateAt(index, targetTime)
 
-      if (partTimings) {
-        const initial = findActiveWordState(targetTime, partTimings)
-        wordStateRef.current = initial
-        setWordState(initial)
-      } else {
-        resetWordState()
+      if (!autoPlay) {
+        setHolding(false)
+        setPlaying(false)
+        return
       }
 
       const begin = () => {
@@ -110,7 +134,6 @@ export function useNarration(story) {
         if (attempt && typeof attempt.catch === 'function') attempt.catch(() => setPlaying(false))
       }
 
-      // When following along on a clip without a built-in music intro, rest briefly on the illustration first.
       const first = parts[index].pages[0]
       const hasPicture = Boolean((first === 'end' ? story.ending : story.pages[first])?.image)
       if (!skipHold && seekSeconds === null && followRef.current && hasPicture && !hasBuiltInIntro) {
@@ -120,7 +143,7 @@ export function useNarration(story) {
         begin()
       }
     },
-    [story, parts, timings, resetWordState]
+    [story, parts, timings, syncWordStateAt]
   )
 
   const pause = useCallback(() => {
@@ -136,6 +159,10 @@ export function useNarration(story) {
 
   const playAll = useCallback(() => {
     if (current !== null && modeRef.current === 'all') {
+      if (playing || holding) pause()
+      else resume()
+    } else if (current !== null) {
+      modeRef.current = 'all'
       if (playing || holding) pause()
       else resume()
     } else {
@@ -155,6 +182,57 @@ export function useNarration(story) {
     [current, playing, holding, pause, resume, startPart]
   )
 
+  const seek = useCallback(
+    (seconds) => {
+      const audio = audioRef.current
+      if (!audio || parts.length === 0) return
+      const targetIndex = current !== null ? current : 0
+      const maxDur =
+        (audio.duration && Number.isFinite(audio.duration) ? audio.duration : 0) ||
+        timings?.[targetIndex]?.duration ||
+        0
+      const clamped = maxDur > 0 ? Math.min(maxDur, Math.max(0, seconds)) : Math.max(0, seconds)
+
+      if (current === null) {
+        startPart(0, 'all', { seekSeconds: clamped, skipHold: true })
+        return
+      }
+
+      clearTimeout(holdTimer.current)
+      setHolding(false)
+      audio.currentTime = clamped
+      setCurrentTime(clamped)
+      syncWordStateAt(targetIndex, clamped)
+    },
+    [current, parts.length, timings, startPart, syncWordStateAt]
+  )
+
+  const skip = useCallback(
+    (deltaSeconds) => {
+      const audio = audioRef.current
+      const base = current !== null && audio ? audio.currentTime : currentTime
+      seek(base + deltaSeconds)
+    },
+    [current, currentTime, seek]
+  )
+
+  const prevPart = useCallback(() => {
+    if (parts.length === 0) return
+    const idx = current !== null ? current : 0
+    if (idx <= 0) {
+      seek(0)
+      return
+    }
+    startPart(idx - 1, modeRef.current || 'all', { skipHold: true })
+  }, [parts.length, current, seek, startPart])
+
+  const nextPart = useCallback(() => {
+    if (parts.length === 0) return
+    const idx = current !== null ? current : 0
+    if (idx + 1 >= parts.length) return
+    startPart(idx + 1, modeRef.current || 'all', { skipHold: true })
+  }, [parts.length, current, startPart])
+
   // Jump directly to a spoken word when clicked/tapped.
   const seekToWord = useCallback(
     (partIndex, wordIndex) => {
@@ -169,18 +247,17 @@ export function useNarration(story) {
         clearTimeout(holdTimer.current)
         setHolding(false)
         audio.currentTime = t
-        const next = findActiveWordState(t, partTimings)
-        wordStateRef.current = next
-        setWordState(next)
+        setCurrentTime(t)
+        syncWordStateAt(partIndex, t)
         if (!playing) {
           const attempt = audio.play()
           if (attempt && typeof attempt.catch === 'function') attempt.catch(() => setPlaying(false))
         }
       } else {
-        startPart(partIndex, modeRef.current || 'single', { seekSeconds: t, skipHold: true })
+        startPart(partIndex, modeRef.current || 'all', { seekSeconds: t, skipHold: true })
       }
     },
-    [timings, current, playing, startPart]
+    [timings, current, playing, startPart, syncWordStateAt]
   )
 
   // Audio element lifecycle events.
@@ -189,33 +266,50 @@ export function useNarration(story) {
     if (!audio) return undefined
     const onPlay = () => setPlaying(true)
     const onPause = () => setPlaying(false)
+    const onLoadedMetadata = () => {
+      if (audio.duration && Number.isFinite(audio.duration)) {
+        setAudioDuration(audio.duration)
+      }
+    }
+    const onTimeUpdate = () => {
+      setCurrentTime(audio.currentTime)
+    }
     const onEnded = () => {
       setPlaying(false)
       if (modeRef.current === 'all' && current !== null && current + 1 < parts.length) {
         startPart(current + 1, 'all')
       } else {
         setCurrent(null)
+        setCurrentTime(0)
         resetWordState()
       }
     }
     audio.addEventListener('play', onPlay)
     audio.addEventListener('pause', onPause)
+    audio.addEventListener('loadedmetadata', onLoadedMetadata)
+    audio.addEventListener('timeupdate', onTimeUpdate)
     audio.addEventListener('ended', onEnded)
     return () => {
       audio.removeEventListener('play', onPlay)
       audio.removeEventListener('pause', onPause)
+      audio.removeEventListener('loadedmetadata', onLoadedMetadata)
+      audio.removeEventListener('timeupdate', onTimeUpdate)
       audio.removeEventListener('ended', onEnded)
     }
   }, [current, parts.length, startPart, resetWordState])
 
-  // Real-time word/line tracking + calm follow-along scrolling (60fps rAF loop while active).
+  // Real-time word/line tracking + silky frame-rate-independent follow-along scrolling.
   useEffect(() => {
     if (!(playing || holding) || current === null) return undefined
     const part = parts[current]
     const partTimings = timings?.[current]?.words ?? null
 
     let frame
+    let lastNow = performance.now()
+    let lastUiTime = 0
     let y = window.scrollY
+    let lastAppliedY = y
+    let smoothTarget = y
     let lockedLineY = null
 
     const pictureDesiredY = () => {
@@ -225,12 +319,20 @@ export function useNarration(story) {
       const box = pic.getBoundingClientRect()
       const vh = window.innerHeight
       const top = box.top + window.scrollY
-      return box.height > vh * 0.85 ? top - vh * 0.08 : top + box.height / 2 - vh / 2
+      return box.height > vh * 0.85 ? top - vh * 0.14 : top + box.height / 2 - vh / 2
     }
 
-    const tick = () => {
+    const tick = (now) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000))
+      lastNow = now
+
       const audio = audioRef.current
       let nextState = wordStateRef.current
+
+      if (audio && now - lastUiTime > 65) {
+        lastUiTime = now
+        setCurrentTime(audio.currentTime)
+      }
 
       if (partTimings && audio) {
         nextState = holding
@@ -255,7 +357,6 @@ export function useNarration(story) {
 
       if (followRef.current) {
         let desired = null
-        let isLineTracking = false
 
         if (holding || (partTimings && nextState.phase === 'intro')) {
           desired = pictureDesiredY()
@@ -271,7 +372,6 @@ export function useNarration(story) {
               lockedLineY = lineCenterY
             }
             desired = lockedLineY - window.innerHeight * FOLLOW_LINE
-            isLineTracking = true
           }
         } else if (audio && audio.duration > 0) {
           const spreads = part.pages.map((ref) => ({
@@ -287,7 +387,6 @@ export function useNarration(story) {
           const target = scrollTargetFor(audio.currentTime / audio.duration, segments)
           if (target !== null) {
             desired = target - window.innerHeight * FOLLOW_LINE
-            isLineTracking = true
           }
         }
 
@@ -297,18 +396,24 @@ export function useNarration(story) {
             document.documentElement.scrollHeight - window.innerHeight
           )
           desired = Math.min(maxScroll, Math.max(0, desired))
-          const delta = desired - y
-          if (Math.abs(delta) < 0.5) {
+
+          // Double exponential smoothing produces silky ease-in and ease-out at any refresh rate.
+          const targetAlpha = 1 - Math.exp(-dt * TARGET_SMOOTH_RATE)
+          const scrollAlpha = 1 - Math.exp(-dt * SCROLL_SMOOTH_RATE)
+          smoothTarget += (desired - smoothTarget) * targetAlpha
+          y += (smoothTarget - y) * scrollAlpha
+
+          if (Math.abs(desired - y) < 0.35 && Math.abs(desired - smoothTarget) < 0.35) {
+            smoothTarget = desired
             y = desired
-          } else {
-            let step = delta * EASE
-            // Keep line-by-line tracking extra calm; allow faster gliding when jumping to a new spread.
-            if (isLineTracking && Math.abs(delta) < window.innerHeight * 0.65) {
-              step = Math.max(-MAX_READING_STEP_PX, Math.min(MAX_READING_STEP_PX, step))
-            }
-            y += step
           }
-          window.scrollTo({ top: y, behavior: 'auto' })
+
+          if (Math.abs(y - lastAppliedY) >= 0.25) {
+            lastAppliedY = y
+            // IMPORTANT: use 'instant' (never 'auto') so CSS `html { scroll-behavior: smooth }`
+            // does not start a competing smooth animation every frame!
+            window.scrollTo({ top: y, behavior: 'instant' })
+          }
         }
       }
 
@@ -346,6 +451,11 @@ export function useNarration(story) {
     layouts,
     hasWordTimings: Boolean(timings),
     current,
+    activePartIndex,
+    currentTime,
+    duration,
+    peaks,
+    introSeconds,
     playing,
     holding,
     wordState,
@@ -354,6 +464,12 @@ export function useNarration(story) {
     setFollow,
     playAll,
     listen,
+    seek,
+    skip,
+    prevPart,
+    nextPart,
+    hasPrev: activePartIndex > 0,
+    hasNext: activePartIndex + 1 < parts.length,
     seekToWord,
     partFor,
   }

@@ -55,9 +55,19 @@ describe('SongsPage', () => {
     expect(screen.queryByText(SONGS[0].lyrics[0].lines[0])).not.toBeInTheDocument()
   })
 
-  it('shows each song length as m:ss', () => {
-    render(<SongsPage />)
+  it('shows each song length as m:ss and supports +/-10s skip and next/prev track', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<SongsPage />)
+    const audio = container.querySelector('audio')
+
     expect(screen.getByText('0:25')).toBeInTheDocument()
     expect(screen.getByText('4:21')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: `Play ${SONGS[0].title}` }))
+    await user.click(screen.getAllByRole('button', { name: /forward 10 seconds/i })[0])
+    expect(audio.currentTime).toBeCloseTo(10, 0)
+
+    await user.click(screen.getAllByRole('button', { name: /next song/i })[0])
+    expect(audio.getAttribute('src')).toBe(SONGS[1].src)
   })
 })
